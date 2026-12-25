@@ -25,7 +25,7 @@ export function findCountryPhoneDataByCountry(country: string) {
 }
 
 export function findExactCountryPhoneData(phoneNumber: string, validateMobilePrefix: boolean, countryPhoneDatum: CountryPhoneDataItem) {
-	// check if the phone number length match any one of the length config
+	// check if the phone number length matches any one of the length config
 	const phoneNumberLengthMatched = countryPhoneDatum.phone_number_lengths.some(length => {
 		// as the phone number must include the country code,
 		// but countryPhoneDatum.phone_number_lengths is the length without country code
@@ -54,7 +54,7 @@ export function findExactCountryPhoneData(phoneNumber: string, validateMobilePre
 }
 
 export function findPossibleCountryPhoneData(phoneNumber: string, validateMobilePrefix: boolean, countryPhoneDatum: CountryPhoneDataItem) {
-	// check if the phone number length match any one of the length config
+	// check if the phone number length matches any one of the length config
 	const phoneNumberLengthMatched = countryPhoneDatum.phone_number_lengths.some(length => {
 		// the phone number must include the country code
 		// countryPhoneDatum.phone_number_lengths is the length without country code
@@ -124,7 +124,7 @@ export function findCountryPhoneDataByPhoneNumber(phoneNumber: string, validateM
  * @param {String} countryPhoneDatum.country_code - country calling codes
  * @param {Array} countryPhoneDatum.phone_number_lengths - all available phone number lengths for this country
  * @param {Array} countryPhoneDatum.mobile_begin_with - mobile begin with number
- * @param {boolean} validateMobilePrefix - true if we skip mobile begin with checking
+ * @param {boolean} validateMobilePrefix - false if we skip mobile begin with checking
  * @param {boolean} plusSign - true if the input contains a plus sign
  * @returns {*|boolean}
  */
@@ -136,7 +136,7 @@ export function validatePhoneISO3166(phone: string, countryPhoneDatum: CountryPh
 	// remove country calling code from the phone number
 	const phoneWithoutCountry = phone.replace(new RegExp('^' + countryPhoneDatum.country_code), '');
 
-	// if the phone number have +, countryPhoneDatum detected,
+	// if the phone number has +, countryPhoneDatum detected,
 	// but the phone number does not have country calling code
 	// then should consider the phone number as invalid
 	if (plusSign && countryPhoneDatum && phoneWithoutCountry.length === phone.length) {
@@ -146,7 +146,7 @@ export function validatePhoneISO3166(phone: string, countryPhoneDatum: CountryPh
 	const { phone_number_lengths, mobile_begin_with } = countryPhoneDatum;
 
 	const isLengthValid = phone_number_lengths.some(length => phoneWithoutCountry.length === length);
-	// some country doesn't have mobile_begin_with
+	// some countries don't have mobile_begin_with
 	const isBeginWithValid = mobile_begin_with.length ?
 		mobile_begin_with.some(beginWith => phoneWithoutCountry.match(new RegExp('^' + beginWith))):
 		true;

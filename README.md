@@ -87,7 +87,7 @@ phone('6123-6123', {country: null});
 
 ### 4. With country code / phone prefix, but no `+` sign
 
-Even you input a valid phone number with a valid prefix, if there is no plus sign, it will not work as expected:
+Even if you input a valid phone number with a valid prefix, if there is no plus sign, it will not work as expected:
 
 ```javascript
 phone('85291234567');

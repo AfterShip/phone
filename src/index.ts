@@ -28,7 +28,7 @@ export type PhoneResult = PhoneInvalidResult | PhoneValidResult;
  * @typedef {Object} Option
  * @property {string=} country - country code in ISO3166 alpha 2 or 3
  * @property {boolean=} validateMobilePrefix - true to validate phone number prefix
- * @property {boolean=} strictDetection - true to disable remove truck code and detection logic
+ * @property {boolean=} strictDetection - true to disable trunk code removal and detection logic
  *
  * @param {string} phoneNumber - phone number
  * @param {Option} option
@@ -55,7 +55,7 @@ export default function phone(phoneNumber: string, {
 	const processedCountry = (typeof country !== 'string') ? '' : country.trim();
 	const hasPlusSign = Boolean(processedPhoneNumber.match(/^\+/));
 
-	// remove any non-digit character, included the +
+	// remove any non-digit character, including the +
 	processedPhoneNumber = processedPhoneNumber.replace(/\D/g, '');
 
 	let foundCountryPhoneData = findCountryPhoneDataByCountry(processedCountry);
