@@ -68,8 +68,10 @@ export default function phone(phoneNumber: string, {
 
 	// if country provided, only reformat the phone number
 	if (processedCountry) {
-		// remove leading 0s for all countries except 'CIV', 'COG', 'BEN'
-		if (!['CIV', 'COG', 'BEN'].includes(foundCountryPhoneData.alpha3)) {
+		// remove leading 0s for all countries except 'CIV', 'COG', 'BEN' (and 8-digit national numbers for 'BFA')
+		const keepLeadingZero = ['CIV', 'COG', 'BEN'].includes(foundCountryPhoneData.alpha3)
+			|| (foundCountryPhoneData.alpha3 === 'BFA' && processedPhoneNumber.length === 8);
+		if (!keepLeadingZero) {
 			processedPhoneNumber = processedPhoneNumber.replace(/^0+/, '');
 		}
 

@@ -197,7 +197,7 @@ export default [
 		alpha3: 'BFA',
 		country_code: '226',
 		country_name: 'Burkina Faso',
-		mobile_begin_with: ['6', '7'],
+		mobile_begin_with: ['01', '02', '03', '04', '05', '06', '07', '44', '45', '46', '50', '51', '52', '53', '54', '55', '56', '57', '58', '6', '7'],
 		phone_number_lengths: [8]
 	},
 	{
@@ -1157,7 +1157,7 @@ export default [
 		alpha3: 'MLI',
 		country_code: '223',
 		country_name: 'Mali',
-		mobile_begin_with: ['6', '7'],
+		mobile_begin_with: ['2001', '2079', '217', '50', '51', '52', '53', '6', '7', '82', '83', '84', '85', '89', '9'],
 		phone_number_lengths: [8]
 	},
 	{
@@ -1718,7 +1718,7 @@ export default [
 		alpha3: 'TGO',
 		country_code: '228',
 		country_name: 'Togo',
-		mobile_begin_with: ['9'],
+		mobile_begin_with: ['70', '71', '72', '73', '78', '79', '9'],
 		phone_number_lengths: [8]
 	},
 	{
